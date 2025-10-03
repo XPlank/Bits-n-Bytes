@@ -1,0 +1,29 @@
+in module shiftReg1
+    wire [3:0] shiftReg is wrong it should be a reg type not the wire as it's purpose is to store the value. corrected code is "reg [3:0] shiftReg" in place of "wire [3:0] shiftReg;".
+
+in module shiftReg2
+    the logic is incorrect as per problem statement we need to add new bit at LSB but according to given logic it is adding new bit at most significant bit.
+    so the correct code is "shiftReg <= {shiftReg[2:0], din}" in place of "hiftReg <= {din, shiftReg[3:1]};"
+
+in module shiftReg3
+    assign can't be used for register that is continuous assignment won't work. we need to use '<=' in place of '=' and we need to omit 'assign'.
+    and also we need to include the changing of shiftReg in 'always @(posedge clk) begin' and 'end'
+    finally code should be 
+    ""always @(posedge clk) begin
+        shiftReg <= (rst ? 4'b0000 : {shiftReg[2:0], din});  
+    end""
+    in place of 
+    ""assign shiftReg = rst ? 4'b0000 : {shiftReg[2:0], din};  ""
+
+in module shiftReg4
+    there is an error in logic "shiftReg <= {shiftReg[2:0], din}; " it should work only if it's not rst.
+    ""if (rst == 1'b1) begin
+            shiftReg <= 4'b0000;
+        end
+        shiftReg <= {shiftReg[2:0], din}; ""
+    it should be
+    ""if (rst == 1'b1) begin
+            shiftReg <= 4'b0000;
+        end
+    else
+        shiftReg <= {shiftReg[2:0], din}; ""

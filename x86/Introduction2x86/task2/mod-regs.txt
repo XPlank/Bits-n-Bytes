@@ -1,0 +1,5 @@
+Register        Old_value                New_value
+rax                1                      6
+rcx             4202496                  4198427
+r11                0                      770
+rip             0x401019                 0x40101b
